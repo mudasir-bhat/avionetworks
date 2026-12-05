@@ -155,9 +155,20 @@
 									<li><input type="submit" value="Send Message" /></li>
 								</ul>
 							</form>
-							                       <!-- Web3Forms script outside the form -->
-<script src="https://web3forms.com/client/script.js"
-        async defer></script>    
+<!-- Web3Forms CAPTCHA integration -->
+<script src="https://web3forms.com/client/script.js" async defer></script>
+
+<!-- Custom form validation -->
+<script>
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+    const captcha = this.querySelector('[name="h-captcha-response"]');
+
+    if (!captcha || !captcha.value) {
+        e.preventDefault();
+        alert('Please complete the CAPTCHA.');
+    }
+});
+</script>   
 							<ul class="contact">
 								<li class="icon solid fa-home">
 									AVIO Networks<br />
