@@ -132,10 +132,12 @@
 						<div class="inner">
 							<h2 class="major">Get in touch</h2>
 							<p>Cras mattis ante fermentum, malesuada neque vitae, eleifend erat. Phasellus non pulvinar erat. Fusce tincidunt, nisl eget mattis egestas, purus ipsum consequat orci, sit amet lobortis lorem lacus in tellus. Sed ac elementum arcu. Quisque placerat auctor laoreet.</p>
- <form action="https://api.web3forms.com/submit" method="POST">
-<input type="hidden" name="access_key" value="3487ef3e-9745-40de-bdeb-7e4f974f453c">
+<form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
 
-								<div class="fields">
+    <!-- fields ... -->
+    
+    <div class="fields">
 									<div class="field">
 										<label for="name">Name</label>
 										<input type="text" name="name" id="name" required/>
@@ -149,26 +151,28 @@
 										<textarea name="message" id="message" rows="4" required></textarea>
 									</div>
 								</div>
-	 								<!-- CAPTCHA -->
-                                <div class="h-captcha" data-captcha="true"></div>
-								<ul class="actions">
-									<li><input type="submit" value="Send Message" /></li>
-								</ul>
-							</form>
-<!-- Web3Forms CAPTCHA integration -->
+
+    <div class="h-captcha" data-captcha="true"></div>
+
+    <input type="submit" value="Send Message">
+</form>
+
 <script src="https://web3forms.com/client/script.js" async defer></script>
 
-<!-- Custom form validation -->
 <script>
-document.getElementById('contact-form').addEventListener('submit', function(e) {
-    const captcha = this.querySelector('[name="h-captcha-response"]');
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('contact-form');
 
-    if (!captcha || !captcha.value) {
-        e.preventDefault();
-        alert('Please complete the CAPTCHA.');
-    }
+    form.addEventListener('submit', function (e) {
+        const captcha = form.querySelector('[name="h-captcha-response"]');
+
+        if (!captcha || !captcha.value) {
+            e.preventDefault();
+            alert('Please complete the CAPTCHA.');
+        }
+    });
 });
-</script>   
+</script>  
 							<ul class="contact">
 								<li class="icon solid fa-home">
 									AVIO Networks<br />
