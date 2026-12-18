@@ -272,29 +272,46 @@ enable-ga="false"
 
 	<!---whatsapp --->	
 	<style>
-		  	.whatsapp-float {
-		    position: fixed;
-		    bottom: 20px;
-		    right: 20px;
-		    background-color: #25D366;
-		    color: #ffffff;
-		    font-family: sans-serif;
-		    font-weight: bold;
-		    font-size: 15px;
-		    padding: 12px 18px;
-		    border-radius: 50px;
-		    text-decoration: none;
-		    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-		    display: flex;
-		    align-items: center;
-		    gap: 8px;
-		    z-index: 1000;
-		    transition: transform 0.2s ease;
-		  }
-			  .whatsapp-float:hover {
-			    transform: scale(1.05);
-			    background-color: #20bd5a;
- 			 }
+		.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 110px;              /* was 20px: moves it left of the 3CX bubble */
+  background-color: #25D366;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 12px 18px;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1000;
+  transition: transform 0.2s ease;
+  white-space: nowrap;       /* keeps the text on one line */
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.05);
+  background-color: #20bd5a;
+}
+
+/* fixes the stretched icon */
+.whatsapp-float img,
+.whatsapp-float svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;            /* stops flexbox from squeezing or stretching it */
+  object-fit: contain;
+}
+
+/* small screens: show only the icon so both buttons fit */
+@media (max-width: 480px) {
+  .whatsapp-float { right: 95px; padding: 12px 14px; }
+  .whatsapp-float span { display: none; }
+}
 </style>
 
 	<a href="https://wa.me/919484180365?text=Hello%2C%20I%20have%20a%20query%20from%20your%20website." 
