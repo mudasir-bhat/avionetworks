@@ -3790,7 +3790,7 @@ input, select, textarea {
 			}
 
 			.wrapper.spotlight .image {
-				border-radius: 0;
+				border-radius: 10%;
 				margin: 0 3em 2em 0;
 				width: 22em;
 				overflow: hidden;
@@ -3798,7 +3798,7 @@ input, select, textarea {
 			}
 
 				.wrapper.spotlight .image img {
-					border-radius: 0;
+					border-radius: 10%;
 					width: 100%;
 				}
 
